@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Semana do Meio Ambiente 2026 - IFSULDEMINAS Campus Machado</title>
+    <link rel="icon" type="image/jpeg" href="./assets/img/favicon.jpg" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+
+  <body>
+    <!--Barra de acessibilidade-->
+    <div class="accessibility-bar" aria-label="Controles de acessibilidade">
+      <div class="container">
+        <button id="btn-contrast" aria-label="Alternar Alto Contraste">
+          Alto Contraste
+        </button>
+        <button id="btn-aum-fonte" aria-label="Aumentar Fonte">A+</button>
+        <button id="btn-dim-fonte" aria-label="Diminuir Fonte">A-</button>
+        <button id="btn-tema" type="button">Modo escuro</button>
+      </div>
+    </div>
+    <!--Cabeçalho-->
+    <header class="header">
+      <div class="container nav-container">
+        <img
+          src="assets/img/logo-if.png"
+          alt="Logotipo Oficial do IFSULDEMINAS Campus Machado"
+          class="logo"
+        />
+
+        <!--Menu-->
+        <nav aria-label="Navegação Principal">
+          <ul class="nav-links">
+            <li><a href="index.html#inicio">Início</a></li>
+            <li><a href="index.html#sobre">Sobre</a></li>
+            <li><a href="index.html#programacao">Programação</a></li>
+            <li><a href="index.html#palestrantes">Palestrantes</a></li>
+            <li><a href="index.html#galeria">Galeria</a></li>
+            <li><a href="patrocinadores.html">Patrocinadores</a></li>
+            <li><a href="index.html#contato">Contato</a></li>
+            <li><a href="mapa.html">Mapa</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Faixa de patrocinadores -->
+    <section class="patrocinadores-faixa" aria-label="Patrocinadores do evento">
+      <a
+        href="patrocinadores.html"
+        class="faixa-link"
+        aria-label="Ver a página de patrocinadores"
+      >
+        <div class="faixa-track">
+          <ul class="faixa-lista">
+            <li>Google</li>
+            <li>AWS</li>
+            <li>BTG Pactual</li>
+            <li>Stone</li>
+          </ul>
+          <!-- cópia idêntica, necessária para o loop sem emenda -->
+          <ul class="faixa-lista" aria-hidden="true">
+            <li>Google</li>
+            <li>AWS</li>
+            <li>BTG Pactual</li>
+            <li>Stone</li>
+          </ul>
+        </div>
+      </a>
+    </section>
+
+    <section id="mapa-campus" class="section mapa-section">
+      <div class="container">
+        <h2>MAPA DO CAMPUS</h2>
+        <p class="section-description">
+          Veja onde cada atividade acontece. Toque em um local no mapa ou na
+          lista.
+        </p>
+
+        <div class="mapa-festival">
+          <div class="mapa-imagem" id="mapa-imagem">
+            <img
+              src="assets/img/mapa-campus.png"
+              alt="Vista aérea do campus do IFSULDEMINAS em Machado, com os locais do evento numerados"
+              width="1392"
+              height="892"
+              loading="lazy"
+            />
+          </div>
+
+          <!-- Copie aqui a atribuição que aparece no canto da sua captura -->
+          <p class="mapa-credito">Imagem: © Google, Maxar Technologies</p>
+
+          <div class="mapa-detalhes" id="mapa-detalhes" aria-live="polite">
+            <p>Selecione um local para ver os detalhes.</p>
+          </div>
+
+          <ul class="mapa-legenda" id="mapa-legenda"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rodapé da Página -->
+    <footer class="footer">
+      <div class="container">
+        <p>&copy; 2026 - IFSULDEMINAS Campus Machado</p>
+        <p>Desenvolvido por:</p>
+        <div class="desenvolvedor-links">
+          <ul>
+            <li>
+              <a
+                href="https://biancaserafim.github.io/meu-cv/"
+                target="_blank"
+                rel="noopener"
+                >Bianca Serafim</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://lethicyacaproni.github.io/meu-cv/"
+                target="_blank"
+                rel="noopener"
+                >Lethicya Caproni</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://ruanvianaa.github.io/meu-cv/"
+                target="_blank"
+                rel="noopener"
+                >Ruan Viana</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <!-- VLibras -->
+    <div vw class="enabled">
+      <div vw-access-button class="active"></div>
+      <div vw-plugin-wrapper>
+        <div class="vw-plugin-top-wrapper"></div>
+      </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+      new window.VLibras.Widget("https://vlibras.gov.br/app");
+    </script>
+    <!-- Scripts JavaScript (Acessibilidade e Lógica Dinâmica) -->
+    <script src="assets/js/acessibilidade.js"></script>
+    <script type="module" src="assets/js/main.js"></script>
+  </body>
+</html>

@@ -194,8 +194,41 @@ function configurarMenuAtivo() {
   });
 }
 
+configurarMenuAtivo();
+
+// Faixa de patrocinadores: botão de pausar
+function configurarFaixa() {
+  const faixa = document.querySelector(".patrocinadores-faixa");
+  const trilha = faixa?.querySelector(".faixa-track");
+  if (!trilha) return;
+
+  // Com "menos movimento", o CSS já deixa a faixa parada
+  if (prefereMenosMovimento) return;
+
+  const botao = document.createElement("button");
+  botao.type = "button";
+  botao.className = "faixa-pause";
+  botao.textContent = "Pausar";
+  botao.setAttribute("aria-label", "Pausar faixa de patrocinadores");
+  botao.setAttribute("aria-pressed", "false");
+
+  botao.addEventListener("click", () => {
+    const pausada = trilha.classList.toggle("pausada");
+    botao.textContent = pausada ? "Continuar" : "Pausar";
+    botao.setAttribute(
+      "aria-label",
+      pausada
+        ? "Continuar faixa de patrocinadores"
+        : "Pausar faixa de patrocinadores",
+    );
+    botao.setAttribute("aria-pressed", String(pausada));
+  });
+
+  faixa.append(botao);
+}
 
 configurarFaixa();
+
 
 // Galeria: ampliar foto
 
@@ -225,3 +258,151 @@ function configurarGaleria() {
 }
 
 configurarGaleria();
+
+// ==========================================
+// MAPA DO CAMPUS (estilo mapa de festival)
+// ==========================================
+
+const LOCAIS_CAMPUS = [
+  {
+    id: "portaria",
+    nome: "Entrada do campus",
+    x: 57.1,
+    y: 19.6,
+    descricao: "Portaria e acesso pela Rodovia Machado - Paraguaçu.",
+  },
+  {
+    id: "auditorio",
+    nome: "Auditório",
+    x: 47.4,
+    y: 60.5,
+    descricao: "Atividades deste local serão divulgadas em breve.",
+  },
+  {
+    id: "nucleo-alimentos",
+    nome: "Núcleo de Alimentos",
+    x: 51.9,
+    y: 53.7,
+    descricao: "Atividades deste local serão divulgadas em breve.",
+  },
+  {
+    id: "ifemac",
+    nome: "IFEMAC Jr",
+    x: 45.1,
+    y: 43.6,
+    descricao: "Atividades deste local serão divulgadas em breve.",
+  },
+  {
+    id: "espaco-maker",
+    nome: "Espaço Maker",
+    x: 31.7,
+    y: 48.3,
+    descricao: "Atividades deste local serão divulgadas em breve.",
+  },
+  {
+    id: "coetagri",
+    nome: "Coetagri",
+    x: 36.6,
+    y: 70.3,
+    descricao: "Atividades deste local serão divulgadas em breve.",
+  },
+  {
+    id: "fadema",
+    nome: "FADEMA",
+    x: 56.1,
+    y: 81.4,
+    descricao: "Atividades deste local serão divulgadas em breve.",
+  },
+  {
+    id: "gepes",
+    nome: "GEPES",
+    x: 12.3,
+    y: 26.7,
+    descricao: "Atividades deste local serão divulgadas em breve.",
+  },
+  {
+    id: "gena",
+    nome: "GENA",
+    x: 14.4,
+    y: 33.3,
+    descricao: "Atividades deste local serão divulgadas em breve.",
+  },
+];
+
+function configurarMapaCampus() {
+  const imagem = document.getElementById("mapa-imagem");
+  const legenda = document.getElementById("mapa-legenda");
+  const detalhes = document.getElementById("mapa-detalhes");
+  if (!imagem || !legenda || !detalhes) return;
+
+  const pins = new Map();
+  const botoes = new Map();
+
+  function selecionar(id) {
+    const local = LOCAIS_CAMPUS.find((l) => l.id === id);
+    if (!local) return;
+
+    pins.forEach((pin, chave) => pin.classList.toggle("ativo", chave === id));
+    botoes.forEach((botao, chave) =>
+      botao.setAttribute("aria-pressed", String(chave === id)),
+    );
+
+    const titulo = document.createElement("h3");
+    titulo.textContent = local.nome;
+
+    const texto = document.createElement("p");
+    texto.textContent = local.descricao;
+
+    detalhes.replaceChildren(titulo, texto);
+  }
+
+  LOCAIS_CAMPUS.forEach((local, indice) => {
+    const numero = indice + 1;
+
+    // Pin sobre a imagem (para mouse e toque). Teclado e leitores de tela
+    // usam a lista abaixo, por isso o pin fica fora da ordem de tabulação.
+    const pin = document.createElement("button");
+    pin.type = "button";
+    pin.className = "mapa-pin";
+    pin.textContent = numero;
+    pin.style.left = `${local.x}%`;
+    pin.style.top = `${local.y}%`;
+    pin.tabIndex = -1;
+    pin.setAttribute("aria-hidden", "true");
+    pin.addEventListener("click", () => selecionar(local.id));
+    imagem.append(pin);
+    pins.set(local.id, pin);
+
+    // Item da legenda
+    const item = document.createElement("li");
+    const botao = document.createElement("button");
+    botao.type = "button";
+    botao.setAttribute("aria-pressed", "false");
+
+    const rotulo = document.createElement("span");
+    rotulo.className = "numero";
+    rotulo.textContent = numero;
+
+    const nome = document.createElement("span");
+    nome.textContent = local.nome;
+
+    botao.append(rotulo, nome);
+    botao.addEventListener("click", () => selecionar(local.id));
+    item.append(botao);
+    legenda.append(item);
+    botoes.set(local.id, botao);
+  });
+
+  // Modo de calibragem: clique na imagem e copie x e y do console
+  if (window.location.hash === "#calibrar") {
+    imagem.addEventListener("click", (e) => {
+      if (e.target.closest(".mapa-pin")) return;
+      const r = imagem.getBoundingClientRect();
+      const x = (((e.clientX - r.left) / r.width) * 100).toFixed(1);
+      const y = (((e.clientY - r.top) / r.height) * 100).toFixed(1);
+      console.log(`x: ${x}, y: ${y}`);
+    });
+  }
+}
+
+configurarMapaCampus();
