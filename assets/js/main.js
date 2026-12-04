@@ -267,65 +267,123 @@ const LOCAIS_CAMPUS = [
   {
     id: "portaria",
     nome: "Entrada do campus",
-    x: 57.1,
-    y: 19.6,
-    descricao: "Portaria e acesso pela Rodovia Machado - Paraguaçu.",
+    x: 59.9,
+    y: 21.5,
+    descricao:
+      "Credenciamento, entrega de crachás e distribuição do mapa do evento. Abertura da recepção às 18h.",
   },
   {
     id: "auditorio",
     nome: "Auditório",
-    x: 47.4,
-    y: 60.5,
-    descricao: "Atividades deste local serão divulgadas em breve.",
+    x: 49.8,
+    y: 59.1,
+    descricao:
+      "Palestra de abertura às 19h e mesas-redondas sobre sustentabilidade e inovação durante toda a semana.",
   },
   {
     id: "nucleo-alimentos",
     nome: "Núcleo de Alimentos",
-    x: 51.9,
-    y: 53.7,
-    descricao: "Atividades deste local serão divulgadas em breve.",
+    x: 54.4,
+    y: 52.8,
+    descricao:
+      "Oficina de aproveitamento integral de alimentos, seguida de degustação de produtos feitos pelos alunos.",
   },
   {
     id: "ifemac",
     nome: "IFEMAC Jr",
-    x: 45.1,
-    y: 43.6,
-    descricao: "Atividades deste local serão divulgadas em breve.",
+    x: 47.4,
+    y: 43.5,
+    descricao:
+      "Apresentação de projetos da empresa júnior e atendimento gratuito de consultoria para pequenos produtores.",
   },
   {
     id: "espaco-maker",
     nome: "Espaço Maker",
-    x: 31.7,
-    y: 48.3,
-    descricao: "Atividades deste local serão divulgadas em breve.",
+    x: 33.3,
+    y: 47.8,
+    descricao:
+      "Oficina de impressão 3D com material reciclado e exposição de protótipos sustentáveis.",
   },
   {
     id: "coetagri",
     nome: "Coetagri",
-    x: 36.6,
-    y: 70.3,
-    descricao: "Atividades deste local serão divulgadas em breve.",
+    x: 38.5,
+    y: 68.0,
+    descricao:
+      "Feira da cooperativa-escola, com venda de produtos cultivados e processados pelos estudantes.",
   },
   {
     id: "fadema",
     nome: "FADEMA",
-    x: 56.1,
-    y: 81.4,
-    descricao: "Atividades deste local serão divulgadas em breve.",
+    x: 58.9,
+    y: 78.2,
+    descricao:
+      "Roda de conversa sobre educação ambiental e apresentação de projetos de extensão com a comunidade.",
   },
   {
     id: "gepes",
     nome: "GEPES",
-    x: 12.3,
-    y: 26.7,
-    descricao: "Atividades deste local serão divulgadas em breve.",
+    x: 13.0,
+    y: 28.0,
+    descricao:
+      "Exposição de pôsteres e pesquisas de iniciação científica, com os autores presentes para conversar.",
   },
   {
     id: "gena",
     nome: "GENA",
-    x: 14.4,
-    y: 33.3,
-    descricao: "Atividades deste local serão divulgadas em breve.",
+    x: 15.3,
+    y: 34.1,
+    descricao:
+      "Mostra sobre nutrição animal sustentável, com demonstrações práticas e bate-papo com pesquisadores.",
+  },
+
+  {
+    id: "pavilhao",
+    nome: "Pavilhão de Exposições",
+    x: 62.6,
+    y: 72.9,
+    descricao:
+      "Exposição de trabalhos dos cursos e estandes dos parceiros e patrocinadores do evento.",
+  },
+  {
+    id: "feira-organicos",
+    nome: "Feira de Orgânicos",
+    x: 59.6,
+    y: 64.7,
+    descricao:
+      "Feira ao ar livre com produtos orgânicos, mudas, doces caseiros e artesanato local.",
+  },
+  {
+    id: "horta",
+    nome: "Horta Agroecológica",
+    x: 74.6,
+    y: 29.7,
+    descricao:
+      "Visita guiada pela horta, com oficina de compostagem e dicas de cultivo para quem tem pouco espaço.",
+  },
+  {
+    id: "viveiro",
+    nome: "Viveiro de Mudas",
+    x: 26.9,
+    y: 40.0,
+    descricao:
+      "Oficina de plantio e distribuição de mudas de árvores nativas para os visitantes levarem para casa.",
+  },
+  {
+    id: "trilha",
+    nome: "Trilha Ecológica",
+    x: 76.8,
+    y: 71.4,
+    descricao:
+      "Caminhada guiada de uma hora pela mata do campus, com observação de aves. Saídas às 8h e às 14h.",
+  },
+  {
+    id: "lago",
+    nome: "Lago do Campus",
+    x: 90.4,
+    y: 59.1,
+    descricao:
+      "Ponto de observação de aves e roda de conversa sobre recursos hídricos e preservação de nascentes.",
   },
 ];
 
